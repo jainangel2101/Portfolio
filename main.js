@@ -5,7 +5,7 @@
 const CONFIG = {
   email: "", // e.g. "angel@example.com" — the contact form opens a pre-filled email to this address
   socials: [
-    { label: "GitHub", url: "" },
+    { label: "GitHub", url: "https://github.com/jainangel2101" },
     { label: "LinkedIn", url: "" },
     { label: "Instagram", url: "" },
   ],
