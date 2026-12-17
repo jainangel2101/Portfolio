@@ -1,0 +1,306 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Angel Jain — AI & ML Student, Creative Thinker</title>
+  <meta name="description" content="Angel Jain — first-year B.Tech AI & ML student at Woxsen University who turns ideas into things people notice." />
+  <meta property="og:title" content="Angel Jain — Portfolio" />
+  <meta property="og:description" content="AI & ML student · Creative thinker · Marketing enthusiast." />
+  <meta property="og:image" content="assets/portrait.jpeg" />
+  <meta name="theme-color" content="#f6efe9" />
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>✦</text></svg>" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;700&family=Instrument+Sans:wght@400;500;600&family=Playfair+Display:ital,wght@0,500;0,700;1,500;1,700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <!-- ============ PRELOADER: a polaroid that develops ============ -->
+  <div class="loader" id="loader" aria-hidden="true">
+    <div class="loader__polaroid">
+      <div class="loader__photo"><img src="assets/portrait.jpeg" alt="" /></div>
+      <p class="loader__caption">developing<span class="dots">...</span></p>
+    </div>
+    <div class="loader__count"><span id="loaderCount">0</span><small>%</small></div>
+    <p class="loader__hint">Angel Jain · Portfolio</p>
+  </div>
+
+  <div class="grain" aria-hidden="true"></div>
+  <div class="cursor" id="cursor" aria-hidden="true"><span class="cursor__label" id="cursorLabel"></span></div>
+  <div class="progress" id="progress" aria-hidden="true"></div>
+
+  <!-- ============ HEADER ============ -->
+  <header class="header">
+    <button class="pill menu-btn" id="menuBtn" aria-expanded="false" aria-controls="menu">
+      <span class="menu-btn__lines"><i></i><i></i></span><span>Menu</span>
+    </button>
+    <a href="#top" class="header__logo" data-cursor="home">Angel<em>✦</em></a>
+    <div class="pill clock">
+      <span class="clock__label">Hyderabad</span>
+      <span class="clock__time" id="clock">--:--</span>
+      <span class="clock__dot"></span>
+      <span class="clock__date" id="date"></span>
+    </div>
+  </header>
+
+  <nav class="menu" id="menu" aria-hidden="true">
+    <div class="menu__inner">
+      <ul class="menu__list">
+        <li><a href="#top"><span>01</span>Home</a></li>
+        <li><a href="#about"><span>02</span>About</a></li>
+        <li><a href="#work"><span>03</span>Work</a></li>
+        <li><a href="#toolkit"><span>04</span>Toolkit</a></li>
+        <li><a href="#story"><span>05</span>Story</a></li>
+        <li><a href="#connect"><span>06</span>Say hello</a></li>
+      </ul>
+      <div class="menu__side">
+        <p class="hand">psst — thanks for stopping by ♡</p>
+        <div class="socials" data-socials></div>
+      </div>
+    </div>
+  </nav>
+
+  <main id="top">
+    <!-- ============ HERO ============ -->
+    <section class="hero" aria-label="Introduction">
+      <div class="hero__text">
+        <p class="eyebrow"><span class="blink"></span> First-year B.Tech · AI &amp; ML · Woxsen University</p>
+        <h1 class="hero__title">
+          <span class="line"><span class="reveal">Hi, I'm <em>Angel.</em></span></span>
+          <span class="line"><span class="reveal muted">I am a</span></span>
+        </h1>
+        <div class="flap" id="flap" aria-live="polite">
+          <div class="flap__board" id="flapBoard"></div>
+          <div class="flap__meta"><span id="flapIndex">01</span> / <span id="flapTotal">05</span></div>
+        </div>
+        <p class="hero__lede">I turn ideas into things people <span class="circled">notice.<svg viewBox="0 0 120 50" preserveAspectRatio="none"><path d="M6 28 C 8 8, 108 2, 114 22 C 120 44, 20 50, 8 34 C 2 26, 30 12, 70 10"/></svg></span></p>
+        <div class="hero__cta">
+          <a href="#work" class="btn btn--dark magnetic" data-cursor="go"><span>See my work</span><i>→</i></a>
+          <a href="#connect" class="btn btn--ghost magnetic" data-cursor="hi!"><span>Let's connect</span><i>♡</i></a>
+        </div>
+      </div>
+
+      <div class="hero__visual">
+        <div class="polaroid tilt" id="heroPolaroid" data-cursor="flip me">
+          <div class="polaroid__inner">
+            <div class="polaroid__face polaroid__front">
+              <span class="tape tape--tl"></span><span class="tape tape--br"></span>
+              <img src="assets/portrait.jpeg" alt="Portrait of Angel Jain in a cream suit" />
+              <p class="polaroid__caption">ideas · creativity · impact ♡</p>
+            </div>
+            <div class="polaroid__face polaroid__back">
+              <p class="card-kicker">Ability card · No. 001</p>
+              <h3>Angel Jain</h3>
+              <p class="card-type">Type: Creative Technologist</p>
+              <ul class="stats">
+                <li><span>Curiosity</span><b style="--v:98"></b><em>98</em></li>
+                <li><span>Creativity</span><b style="--v:95"></b><em>95</em></li>
+                <li><span>Communication</span><b style="--v:93"></b><em>93</em></li>
+                <li><span>Code</span><b style="--v:86"></b><em>86</em></li>
+                <li><span>Hustle</span><b style="--v:97"></b><em>97</em></li>
+              </ul>
+              <p class="card-note">Special move: turning a 24-hour deadline into a demo.</p>
+              <p class="card-fine">*stats self-reported, entirely unscientific</p>
+            </div>
+          </div>
+        </div>
+        <span class="doodle doodle--star">✦</span>
+        <span class="doodle doodle--heart">♡</span>
+        <p class="hand hero__note">tap the photo<br/>for my ability card ↺</p>
+      </div>
+
+      <div class="hero__foot">
+        <span>● Open to internships &amp; collabs</span>
+        <span class="scroll-hint">Scroll to explore <i>↓</i></span>
+      </div>
+    </section>
+
+    <!-- ============ MARQUEE ============ -->
+    <div class="marquee" aria-hidden="true">
+      <div class="marquee__track">
+        <span>AI &amp; ML</span><b>✦</b><span><em>Creative thinking</em></span><b>♡</b><span>Marketing</span><b>✦</b><span><em>Hackathons</em></span><b>♡</b><span>Research</span><b>✦</b><span><em>Storytelling</em></span><b>♡</b>
+        <span>AI &amp; ML</span><b>✦</b><span><em>Creative thinking</em></span><b>♡</b><span>Marketing</span><b>✦</b><span><em>Hackathons</em></span><b>♡</b><span>Research</span><b>✦</b><span><em>Storytelling</em></span><b>♡</b>
+      </div>
+    </div>
+
+    <!-- ============ ABOUT ============ -->
+    <section class="about section" id="about">
+      <div class="section__head">
+        <p class="eyebrow">01 — About me</p>
+      </div>
+      <div class="about__grid">
+        <figure class="about__photo" data-cursor="✦">
+          <div class="about__frame"><img src="assets/about.jpeg" alt="Angel on stage, receiving recognition" loading="lazy" /></div>
+          <figcaption class="hand">a good day, caught on film ✦</figcaption>
+        </figure>
+        <div class="about__copy">
+          <h2 class="big split">Hi, I'm Angel! <em>♡</em></h2>
+          <p class="about__lead split-words">I'm a first-year B.Tech AI &amp; ML student who loves the place where technology, creativity and communication meet.</p>
+          <p class="about__body">I'm curious, adaptable and always looking for the next idea worth building. Some days that's an LSTM model forecasting EV demand. Other days it's figuring out how to tell that story so people actually care. I think the best tech is the kind people <em>notice</em>, and I want to make plenty of it.</p>
+          <div class="facts">
+            <div class="fact"><span class="fact__num" data-count="3">0</span><span class="fact__label">projects shipped<br/>and counting</span></div>
+            <div class="fact"><span class="fact__num" data-count="24">0</span><span class="fact__label">hours, one<br/>hackathon build</span></div>
+            <div class="fact"><span class="fact__num">∞</span><span class="fact__label">ideas in the<br/>notes app</span></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ WORK: horizontal film strip ============ -->
+    <section class="work" id="work">
+      <div class="work__pin">
+        <div class="work__intro">
+          <p class="eyebrow">02 — Selected work</p>
+          <h2 class="big">Where AI, creativity<br/>and design <em>collide.</em></h2>
+          <p class="muted">Drag, scroll, or just enjoy the ride →</p>
+        </div>
+        <div class="work__track" id="workTrack">
+
+          <article class="project" data-cursor="view">
+            <div class="project__media"><img src="assets/elp.jpeg" alt="Angel presenting the EV-to-Grid research poster at Woxsen University" loading="lazy" /></div>
+            <div class="project__body">
+              <div class="project__top"><span class="project__no">01</span><span class="chip">Research · ELP</span></div>
+              <h3>EV2Grid</h3>
+              <p class="project__tag">Advancing sustainable energy through smart power exchange.</p>
+              <p>An AI-driven EV-to-Grid framework: LSTM demand forecasting, DQN-based dynamic pricing and TOPSIS site selection, working with real-time grid, traffic and weather data.</p>
+              <div class="project__stats">
+                <div><b>42→68%</b><span>charger utilisation</span></div>
+                <div><b>+66%</b><span>operator revenue</span></div>
+              </div>
+              <ul class="tags"><li>LSTM</li><li>Reinforcement learning</li><li>TOPSIS</li><li>Python</li></ul>
+            </div>
+          </article>
+
+          <article class="project project--dark" data-cursor="view">
+            <div class="project__media"><img src="assets/pxl.jpg" alt="[PXL] image forensics project cover" loading="lazy" /></div>
+            <div class="project__body">
+              <div class="project__top"><span class="project__no">02</span><span class="chip">AI · Forensics</span></div>
+              <h3>[PXL]</h3>
+              <p class="project__tag">Because pixels shouldn't lie.</p>
+              <p>AI-assisted image forensics software that inspects images for signs of manipulation, helping tell what's real from what's been edited or generated.</p>
+              <ul class="tags"><li>Computer vision</li><li>Deep learning</li><li>Image forensics</li></ul>
+            </div>
+          </article>
+
+          <article class="project" data-cursor="view">
+            <div class="project__media"><img src="assets/udhgam.jpeg" alt="Angel with her team at the Udhgam 24-hour hackathon" loading="lazy" /></div>
+            <div class="project__body">
+              <div class="project__top"><span class="project__no">03</span><span class="chip">Hackathon</span></div>
+              <h3>Udhgam</h3>
+              <p class="project__tag">24 hours. Too much coffee. One working idea.</p>
+              <p>Took part in Woxsen University's in-house 24-hour hackathon: brainstorming, building and pitching with a team against the clock.</p>
+              <ul class="tags"><li>Teamwork</li><li>Rapid prototyping</li><li>Pitching</li></ul>
+            </div>
+          </article>
+
+          <article class="project project--soon">
+            <div class="project__soon">
+              <span class="hand">next chapter loading…</span>
+              <h3>Your project<br/><em>could be here.</em></h3>
+              <a href="#connect" class="btn btn--dark magnetic" data-cursor="hi!"><span>Let's build it</span><i>→</i></a>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ TOOLKIT: draggable sticker board ============ -->
+    <section class="toolkit section" id="toolkit">
+      <div class="toolkit__head">
+        <p class="eyebrow">03 — Toolkit</p>
+        <h2 class="big">A little bit of <em>code,</em><br/>a lot of <em>curiosity.</em></h2>
+        <p class="muted">These are stickers. Go on, move them around.</p>
+      </div>
+      <div class="board" id="board">
+        <span class="sticker s1">Python</span>
+        <span class="sticker s2">Machine Learning</span>
+        <span class="sticker s3 round">✦ LSTM</span>
+        <span class="sticker s4">Reinforcement Learning</span>
+        <span class="sticker s5">Computer Vision</span>
+        <span class="sticker s6 hand-s">storytelling ♡</span>
+        <span class="sticker s7">Marketing</span>
+        <span class="sticker s8 round">Research</span>
+        <span class="sticker s9">Public Speaking</span>
+        <span class="sticker s10 hand-s">team player</span>
+        <span class="sticker s11">Data Analysis</span>
+        <span class="sticker s12 round">☕ 24h mode</span>
+        <span class="sticker s13">Design Thinking</span>
+        <span class="sticker s14">Pitching</span>
+        <span class="board__hint hand">drag me ↘</span>
+      </div>
+    </section>
+
+    <!-- ============ STORY: scroll-driven chapters ============ -->
+    <section class="story" id="story">
+      <div class="story__sticky">
+        <p class="eyebrow">04 — My story</p>
+        <h2 class="big">So far, <em>so good.</em></h2>
+        <div class="story__counter"><span>Ch.</span><span class="story__num" id="storyNum">01</span></div>
+        <div class="story__bar"><i id="storyBar"></i></div>
+      </div>
+      <div class="story__list">
+        <article class="chapter" data-ch="01">
+          <span class="chapter__when">The beginning</span>
+          <h3>B.Tech in AI &amp; Machine Learning</h3>
+          <p class="chapter__where">Woxsen University, Hyderabad</p>
+          <p>Picked the field where math meets imagination. First year: learning to think in models, data and the occasional bug at 2 a.m.</p>
+        </article>
+        <article class="chapter" data-ch="02">
+          <span class="chapter__when">24 hours</span>
+          <h3>Udhgam Hackathon</h3>
+          <p class="chapter__where">Woxsen in-house hackathon</p>
+          <p>A crash course in shipping: one team, one idea, one sleepless night and a demo at the end.</p>
+        </article>
+        <article class="chapter" data-ch="03">
+          <span class="chapter__when">Research on the wall</span>
+          <h3>EV2Grid poster presentation</h3>
+          <p class="chapter__where">School of Technology, Woxsen</p>
+          <p>Presented an AI framework for smarter EV charging (forecasting, pricing, placement) and found that explaining it is just as fun as building it.</p>
+        </article>
+        <article class="chapter" data-ch="04">
+          <span class="chapter__when">Pixels don't lie</span>
+          <h3>Building [PXL]</h3>
+          <p class="chapter__where">AI image forensics</p>
+          <p>Turned a question ("is this image real?") into software that tries to answer it.</p>
+        </article>
+        <article class="chapter" data-ch="05">
+          <span class="chapter__when">Now</span>
+          <h3>Looking for the next adventure</h3>
+          <p class="chapter__where">Internships · collaborations · big ideas</p>
+          <p>Open to roles and projects across AI, product and marketing, wherever tech needs a voice.</p>
+        </article>
+      </div>
+    </section>
+
+    <!-- ============ CONNECT ============ -->
+    <section class="connect" id="connect">
+      <div class="connect__bg" aria-hidden="true"></div>
+      <div class="connect__inner">
+        <p class="eyebrow light"><span class="blink"></span> Open to new things</p>
+        <h2 class="connect__title">Got an idea?<br/>Let's make it <em>noticeable.</em></h2>
+        <form class="form" id="contactForm">
+          <label><span>Your name</span><input name="name" required autocomplete="name" placeholder="Jane Doe" /></label>
+          <label><span>Email</span><input name="email" type="email" required autocomplete="email" placeholder="jane@domain.com" /></label>
+          <label class="full"><span>Message</span><textarea name="message" rows="4" required placeholder="Tell me about it…"></textarea></label>
+          <button class="btn btn--light magnetic full" type="submit" data-cursor="send"><span>Send message</span><i>✦</i></button>
+        </form>
+        <div class="connect__links socials" data-socials></div>
+      </div>
+      <footer class="footer">
+        <p class="footer__sign">Angel Jain</p>
+        <div class="footer__row">
+          <span>© <span id="year"></span> Angel Jain</span>
+          <span>Made with curiosity &amp; ♡</span>
+          <a href="#top" data-cursor="up">Back to top ↑</a>
+        </div>
+      </footer>
+    </section>
+  </main>
+
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/lenis@1.1.13/dist/lenis.min.js"></script>
+  <script src="main.js"></script>
+</body>
+</html>
