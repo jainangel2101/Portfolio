@@ -40,37 +40,39 @@
   });
 
   /* ---------- split-flap role board ---------- */
-  const board = $("#flapBoard");
-  const W = Math.max(...S.roles.map((r) => r.length));
-  const CH = " ABCDEFGHIJKLMNOPQRSTUVWXYZ&";
-  const tiles = Array.from({ length: W }, () => {
-    const el = document.createElement("div");
-    el.className = "ft";
-    el.innerHTML = '<div class="t"><span> </span></div><div class="b"><span> </span></div><div class="ft-a"><span> </span></div><div class="ft-b"><span> </span></div>';
-    board.appendChild(el);
-    const [t, b, a, f] = el.querySelectorAll("span");
-    return { el, t, b, a, f, cur: " " };
-  });
-  $("#flapTotal").textContent = String(S.roles.length).padStart(2, "0");
-  function flipTo(tile, ch) {
-    tile.t.textContent = ch; tile.f.textContent = ch; tile.a.textContent = tile.cur;
-    tile.el.classList.remove("go"); void tile.el.offsetWidth; tile.el.classList.add("go");
-    tile.cur = ch;
-    setTimeout(() => { tile.b.textContent = ch; tile.a.textContent = ch; }, 140);
-  }
-  function show(text, i) {
-    const s = text.toUpperCase().padEnd(W, " ");
-    tiles.forEach((tile, k) => {
-      if (reduce) { [tile.t, tile.b, tile.a, tile.f].forEach((x) => (x.textContent = s[k])); return; }
-      let steps = (tile.cur === s[k] ? 0 : 2 + Math.floor(Math.random() * 4)) + Math.floor(k / 3);
-      const run = () => {
-        if (steps-- > 0) { flipTo(tile, CH[(CH.indexOf(tile.cur) + 1 + Math.floor(Math.random() * 6)) % CH.length]); setTimeout(run, 150); }
-        else if (tile.cur !== s[k]) flipTo(tile, s[k]);
-      };
-      setTimeout(run, k * 25);
+  const CH = " ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789&";
+  window.makeFlap = function (board, W) {
+    const tiles = Array.from({ length: W }, () => {
+      const el = document.createElement("div");
+      el.className = "ft";
+      el.innerHTML = '<div class="t"><span> </span></div><div class="b"><span> </span></div><div class="ft-a"><span> </span></div><div class="ft-b"><span> </span></div>';
+      board.appendChild(el);
+      const [t, b, a, f] = el.querySelectorAll("span");
+      return { el, t, b, a, f, cur: " " };
     });
-    $("#flapIndex").textContent = String(i + 1).padStart(2, "0");
-  }
+    const flipTo = (tile, ch) => {
+      tile.t.textContent = ch; tile.f.textContent = ch; tile.a.textContent = tile.cur;
+      tile.el.classList.remove("go"); void tile.el.offsetWidth; tile.el.classList.add("go");
+      tile.cur = ch;
+      setTimeout(() => { tile.b.textContent = ch; tile.a.textContent = ch; }, 140);
+    };
+    return function show(text) {
+      const s = text.toUpperCase().slice(0, W).padEnd(W, " ");
+      tiles.forEach((tile, k) => {
+        if (reduce) { [tile.t, tile.b, tile.a, tile.f].forEach((x) => (x.textContent = s[k])); tile.cur = s[k]; return; }
+        clearTimeout(tile.timer);
+        let steps = (tile.cur === s[k] ? 0 : 2 + Math.floor(Math.random() * 4)) + Math.floor(k / 3);
+        const run = () => {
+          if (steps-- > 0) { flipTo(tile, CH[(CH.indexOf(tile.cur) + 1 + Math.floor(Math.random() * 6)) % CH.length]); tile.timer = setTimeout(run, 150); }
+          else if (tile.cur !== s[k]) flipTo(tile, s[k]);
+        };
+        tile.timer = setTimeout(run, k * 25);
+      });
+    };
+  };
+  const showRole = makeFlap($("#flapBoard"), Math.max(...S.roles.map((r) => r.length)));
+  $("#flapTotal").textContent = String(S.roles.length).padStart(2, "0");
+  function show(text, i) { showRole(text); $("#flapIndex").textContent = String(i + 1).padStart(2, "0"); }
   let ri = 0;
   function startFlap() { show(S.roles[0], 0); setInterval(() => { ri = (ri + 1) % S.roles.length; show(S.roles[ri], ri); }, 3400); }
 

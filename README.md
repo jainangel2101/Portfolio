@@ -14,8 +14,8 @@ Then open http://localhost:5173.
 
 ## Editing
 
-- Contact email, social links and the rotating roles live in `CONFIG` at the top of `main.js`.
-- Text and projects are in `index.html`; images are in `assets/`.
+- All content (roles, scrapbook chapters, projects, journey, email, socials) lives in `js/data.js`.
+- Images are in `assets/`. Styles in `css/style.css`; interactions in `js/app.js` and `js/sections.js`.
 
 ## Deploy
 

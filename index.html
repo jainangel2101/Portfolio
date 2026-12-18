@@ -30,7 +30,7 @@
   <div class="cursor" id="cursor" aria-hidden="true"><span id="cursorLabel"></span></div>
 
   <header class="header">
-    <button class="pill" id="menuBtn" data-cursor="soon"><span class="burger"><i></i><i></i></span>Menu</button>
+    <button class="pill" id="menuBtn" data-cursor="menu" aria-expanded="false" aria-controls="menu"><span class="burger"><i></i><i></i></span>Menu</button>
     <a href="#top" class="logo">Angel<em>✦</em></a>
     <div class="pill clock"><span class="clock__label">Hyderabad</span><b id="clock">--:--</b></div>
   </header>
@@ -65,7 +65,7 @@
         <span class="note note--3">impact ♡</span>
         <span class="sticker-chip s-a">AI &amp; ML</span>
         <span class="sticker-chip s-b">Woxsen '29</span>
-        <button class="ability-btn" id="abilityBtn" data-cursor="soon">✦ My ability card</button>
+        <button class="ability-btn" id="abilityBtn" data-cursor="open">✦ My ability card</button>
       </div>
 
       <div class="hero__foot">
@@ -74,11 +74,135 @@
         <span>Scroll to explore <i class="bob">↓</i></span>
       </div>
     </section>
-    <!-- next parts (scrapbook, journey, letter) coming in the next build -->
+    <!-- ================= PART 2: SCRAPBOOK ================= -->
+    <section class="work" id="work">
+      <div class="work__head">
+        <p class="eyebrow">My work, one tab per world</p>
+        <h2 class="display">Flip through my <em>scrapbook.</em></h2>
+        <p class="muted">Hover a tab to peek. Click it to open that chapter.</p>
+      </div>
+      <div class="desk">
+        <span class="desk__mug" aria-hidden="true"></span>
+        <span class="desk__tape" aria-hidden="true"></span>
+        <span class="desk__pencil" aria-hidden="true"></span>
+        <span class="desk__sticky hand" aria-hidden="true">pick a tab →<br/>♡</span>
+        <div class="book" id="book">
+          <div class="book__pages"></div>
+          <div class="book__peek" id="bookPeek"><img alt="" /><span class="hand"></span></div>
+          <div class="book__tabs" id="bookTabs"></div>
+          <div class="book__cover" id="bookCover">
+            <span class="book__band"></span>
+            <div class="book__title"><small>Vol. 01</small>Angel's<br/><em>scrapbook</em><span>AI · hackathons · stage · marketing</span></div>
+            <span class="cover-sticker cs-1">✦</span><span class="cover-sticker cs-2">♡</span><span class="cover-sticker cs-3">'25</span>
+          </div>
+        </div>
+      </div>
+      <div class="tab-list" id="tabList"></div>
+    </section>
+
+    <div class="marquee" aria-hidden="true"><div class="marquee__track" id="marquee"></div></div>
+
+    <!-- ================= PART 3: JOURNEY (departures board) ================= -->
+    <section class="journey" id="story">
+      <div class="journey__pin" id="journeyPin">
+        <div class="journey__side">
+          <p class="eyebrow">My story</p>
+          <h2 class="display">Now <em>boarding.</em></h2>
+          <div class="dep">
+            <div class="dep__head"><span>✈ ANGEL AIR · DEPARTURES</span><span id="depClock"></span></div>
+            <div class="dep__big">
+              <div><small>When</small><div class="flap__board sm" id="depWhen"></div></div>
+              <div><small>Destination</small><div class="flap__board sm" id="depDest"></div></div>
+            </div>
+            <ol class="dep__rows" id="depRows"></ol>
+          </div>
+        </div>
+        <div class="journey__tickets" id="tickets"></div>
+      </div>
+    </section>
+
+    <!-- ================= PART 4: LETTER + FOOTER ================= -->
+    <section class="letter" id="letter">
+      <div class="letter__head">
+        <p class="eyebrow light"><i class="dot"></i> Open to internships, collabs &amp; big ideas</p>
+        <h2 class="display light">Got an idea?<br/><em>Write me a letter.</em></h2>
+      </div>
+      <div class="letter__desk">
+        <form class="paper" id="paper">
+          <span class="paper__tape"></span>
+          <p class="paper__date" id="paperDate"></p>
+          <p class="paper__dear">Dear Angel,</p>
+          <label class="sr" for="msg">Your message</label>
+          <textarea id="msg" name="message" rows="5" required placeholder="I have this idea…"></textarea>
+          <p class="paper__line"><span>Love,</span><label class="sr" for="fromName">Your name</label><input id="fromName" name="name" required placeholder="your name" autocomplete="name" /></p>
+          <p class="paper__line"><span>reply to</span><label class="sr" for="fromEmail">Your email</label><input id="fromEmail" name="email" type="email" required placeholder="you@email.com" autocomplete="email" /></p>
+          <button type="submit" class="btn btn--dark magnetic" data-cursor="seal it"><span>Seal &amp; send</span><i>✉</i></button>
+        </form>
+        <div class="envelope" id="envelope" aria-hidden="true">
+          <div class="envelope__body"><span class="envelope__to">To: Angel Jain<br/>Woxsen University<br/>Hyderabad, IN</span><span class="stamp">♡<small>AJ</small></span></div>
+          <div class="envelope__flap"></div>
+        </div>
+      </div>
+      <footer class="footer">
+        <div class="footer__cols">
+          <div><h4>Chapters</h4><div data-tablinks></div></div>
+          <div><h4>Navigate</h4><a href="#top">Home</a><a href="#work">Scrapbook</a><a href="#story">My story</a><a href="#letter">Write to me</a></div>
+          <div><h4>Status</h4><p><i class="dot"></i> Open to internships</p><p>2nd-year B.Tech CSE (AI &amp; ML)</p><p>Hyderabad · <b data-clock>--:--</b></p></div>
+          <div><h4>Elsewhere</h4><div data-socials></div></div>
+        </div>
+        <p class="footer__sign">Angel Jain</p>
+        <div class="footer__row"><span>© <span id="year"></span> Angel Jain</span><span class="hide-sm">psst, type “angel” anywhere ✦</span><a href="#top">Back to top ↑</a></div>
+      </footer>
+    </section>
   </main>
 
+  <!-- MENU -->
+  <nav class="menu" id="menu" aria-hidden="true" aria-label="Menu">
+    <ol class="menu__list" id="menuList"></ol>
+    <div class="menu__foot"><span>Local time · <b data-clock>--:--</b></span><div data-socials></div></div>
+  </nav>
+
+  <!-- CHAPTER (opened scrapbook) -->
+  <div class="chapter" id="chapter" aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="chTitle">
+    <div class="chapter__bar">
+      <button class="pill" id="chClose" data-cursor="close"><i>←</i> Close the book</button>
+      <span class="chapter__crumb" id="chCrumb"></span>
+      <button class="pill" id="chNext" data-cursor="next">Next tab <i>→</i></button>
+    </div>
+    <div class="chapter__scroll" id="chScroll" data-lenis-prevent><div class="chapter__inner" id="chInner"></div></div>
+  </div>
+
+  <!-- ABILITY CARD -->
+  <div class="ability" id="ability" aria-hidden="true" role="dialog" aria-modal="true" aria-label="Angel's ability card">
+    <canvas class="ability__embers" id="embers"></canvas>
+    <div class="ability__top"><div><p class="ability__name">ANGEL JAIN</p><p class="ability__sub">Ability card · No. 001</p></div><button class="pill" id="abClose" data-cursor="close">✕ Close</button></div>
+    <div class="ability__loading" id="abLoading"><p>ANGEL JAIN</p><div class="ability__bar"><i id="abBar"></i></div><div class="ability__row"><span>Shuffling the deck</span><span id="abPct">0%</span></div></div>
+    <div class="ability__stage" id="abStage">
+      <div class="tcard" id="tcard">
+        <div class="tcard__face tcard__front">
+          <div class="tcard__plate"><span>Angel Jain</span><b>♡ 100</b></div>
+          <div class="tcard__photo"><img src="assets/portrait.jpeg" alt="" /><span>Creative Technologist</span></div>
+          <div class="tcard__stats" id="tStats"></div>
+          <p class="tcard__move"><b>Special move:</b> turns a 24-hour deadline into a working demo.</p>
+          <div class="tcard__foot"><span><small>base</small>Hyderabad</span><span><small>studies</small>CSE · AI &amp; ML</span><span><small>replies</small>&lt; 24 hrs</span></div>
+          <div class="tcard__holo"></div><div class="tcard__glare"></div>
+        </div>
+        <div class="tcard__face tcard__back">
+          <svg viewBox="0 0 200 280" aria-hidden="true"><rect x="10" y="10" width="180" height="260" rx="10"/><rect x="18" y="18" width="164" height="244" rx="6"/><circle cx="100" cy="140" r="62"/><circle cx="100" cy="140" r="50" stroke-dasharray="2 5"/><circle cx="100" cy="140" r="34"/><path d="M100 70 L108 132 L170 140 L108 148 L100 210 L92 148 L30 140 L92 132 Z"/><text x="100" y="147" text-anchor="middle">AJ</text></svg>
+          <div class="tcard__holo"></div>
+        </div>
+      </div>
+    </div>
+    <p class="ability__hint">Hover to tilt · Drag to spin · Double-click to flip</p>
+  </div>
+
+  <a href="#top" class="totop" id="totop" aria-label="Back to top" data-cursor="up"><svg viewBox="0 0 40 40"><circle cx="20" cy="20" r="18"/><circle class="totop__ring" id="totopRing" cx="20" cy="20" r="18"/></svg><i>↑</i></a>
+
   <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/lenis@1.1.13/dist/lenis.min.js"></script>
   <script src="js/data.js"></script>
   <script src="js/app.js"></script>
+  <script src="js/sections.js"></script>
 </body>
 </html>
