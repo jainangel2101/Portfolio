@@ -5,7 +5,7 @@
    real data is added.
    ========================================================== */
 window.SITE = {
-  email: "", // e.g. "angel@example.com": the letter opens a pre-filled email to this address
+  email: "jainangel2101@gmail.com", //: the letter opens a pre-filled email to this address
   socials: [
     { label: "GitHub", url: "https://github.com/jainangel2101" },
     { label: "LinkedIn", url: "https://www.linkedin.com/in/angel-jain-646019383/" },
